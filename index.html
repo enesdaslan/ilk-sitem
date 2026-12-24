@@ -21,9 +21,9 @@
 <body>
   <header>
     <img src="IMG_3452.jpg" alt="Marka Logosu" style="max-width: 150px; margin-bottom: 1rem;">
-    <h1>Belki de işimiz budur...</h1>
-    <p>Bu işi öğrenip fark yaratmalısın Enes...</p>
-    <a href="mailto:iletisim@ornek.com" class="btn">Rabbim muzaffer eyle!</a>
+    <h1 id="site-baslik">Belki de işimiz budur...</h1>
+    <p id="site-aciklama">Bu işi öğrenip fark yaratmalısın Enes...</p>
+    <a id="site-buton" href="mailto:iletisim@ornek.com" class="btn">Rabbim muzaffer eyle!</a>
   </header>
   <section class="services">
     <div class="card">
@@ -40,5 +40,14 @@
     </div>
   </section>
   <footer>© 2026 Örnek Danışmanlık. Tüm hakları saklıdır.</footer>
+  <script>
+    fetch('content.json')
+      .then(res => res.json())
+      .then(data => {
+        if (data.baslik) document.getElementById('site-baslik').textContent = data.baslik;
+        if (data.aciklama) document.getElementById('site-aciklama').textContent = data.aciklama;
+        if (data.buton_yazi) document.getElementById('site-buton').textContent = data.buton_yazi;
+      });
+  </script>
 </body>
 </html>
