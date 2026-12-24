@@ -1,0 +1,15 @@
+content:
+  - name: ayarlar
+    label: Site İçeriği
+    path: content.json
+    type: file
+    fields:
+      - name: baslik
+        label: Ana Başlık
+        type: string
+      - name: aciklama
+        label: Alt Açıklama
+        type: text
+      - name: buton_yazi
+        label: Buton Yazısı
+        type: string
