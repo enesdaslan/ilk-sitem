@@ -20,7 +20,7 @@
 </head>
 <body>
   <header>
-    <img id="resimlogo" src="IMG_3452.jpg" alt="Marka Logosu" style="max-width: 150px; margin-bottom: 1rem;">
+    <img id="site-logo" src="IMG_3452.jpg" alt="Marka Logosu" style="max-width: 150px; margin-bottom: 1rem;">
     <h1 id="site-baslik">Belki de işimiz budur...</h1>
     <p id="site-aciklama">Bu işi öğrenip fark yaratmalısın Enes...</p>
     <a id="site-buton" href="mailto:iletisim@ornek.com" class="btn">Rabbim muzaffer eyle!</a>
@@ -44,6 +44,11 @@
     fetch('content.json')
       .then(res => res.json())
       .then(data => {
+        if (data.logo) {
+          const logoEl = document.getElementById('site-logo');
+          logoEl.src = data.logo;
+          logoEl.style.display = 'inline-block';
+        }
         if (data.baslik) document.getElementById('site-baslik').textContent = data.baslik;
         if (data.aciklama) document.getElementById('site-aciklama').textContent = data.aciklama;
         if (data.buton_yazi) document.getElementById('site-buton').textContent = data.buton_yazi;
