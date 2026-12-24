@@ -1,9 +1,16 @@
+media:
+  input: images
+  output: /images
+
 content:
   - name: ayarlar
     label: Site İçeriği
     path: content.json
     type: file
     fields:
+      - name: logo
+        label: Marka Logosu
+        type: image
       - name: baslik
         label: Ana Başlık
         type: string
